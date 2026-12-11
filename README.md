@@ -54,6 +54,6 @@ The project focuses on three practical challenges: duplicate alerts, unclear inc
 
 ## Project Scope
 
-PulseOps is a focused prototype demonstrating webhook ingestion, alert deduplication, incident lifecycle enforcement, activity tracking, and response-time analytics. It is not intended to replace enterprise incident-management platforms.
+CrewOps is a focused prototype demonstrating webhook ingestion, alert deduplication, incident lifecycle enforcement, activity tracking, and response-time analytics. It is not intended to replace enterprise incident-management platforms.
 
 The emphasis is on implementing these workflows with maintainable code, reliable database operations, meaningful validation, and testable backend logic.
