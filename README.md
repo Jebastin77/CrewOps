@@ -76,7 +76,7 @@ React Router handles public authentication and protected application routes. `Au
 
 From the repository root in Windows PowerShell:
 
-```
+```powershell
 npm --prefix CrewOps\backend install
 npm --prefix CrewOps\frontend install
 Copy-Item CrewOps\backend\src\config\config.env.example CrewOps\backend\src\config\config.env
@@ -91,7 +91,7 @@ Set `VITE_API_BASE_URL` in `CrewOps\frontend\.env` as needed; the local value is
 
 Start MongoDB, then run the backend and frontend in separate PowerShell terminals from the repository root:
 
-```
+```powershell
 npm --prefix CrewOps\backend run dev
 npm --prefix CrewOps\frontend run dev
 ```
@@ -102,7 +102,7 @@ The frontend is at `http://localhost:5173`. The API base URL is `http://localhos
 
 Run the backend Jest/Supertest suite, frontend Vitest/Testing Library suite, and frontend production build:
 
-```
+```powershell
 npm --prefix CrewOps\backend test
 npm --prefix CrewOps\frontend test
 npm --prefix CrewOps\frontend run build
@@ -122,7 +122,7 @@ For manual verification, use the authenticated preset simulator or follow the lo
 
 ## AI Development Experience — Code0
 
-Code0 was not used during the development of CrewOps. Development and testing were completed independently using the tools documented in the project workflow.
+Code0 was not used during this project. GitHub Copilot Agent was used for AI-assisted development; its suggested changes were reviewed and tested before acceptance.
 
 ## Documentation
 
