@@ -28,6 +28,9 @@ export default function Sidebar() {
           <NavLink to="/alerts/simulator" onClick={close} className={({ isActive }) => `nav-link ${isActive ? "nav-link-active" : ""}`}>
             <span aria-hidden="true">⚡</span> Alert Simulator
           </NavLink>
+          <NavLink to="/integrations" onClick={close} className={({ isActive }) => `nav-link ${isActive ? "nav-link-active" : ""}`}>
+            <span aria-hidden="true">⌁</span> Monitoring Integrations
+          </NavLink>
         </nav>
         <p className="sidebar-footer muted small">Development environment</p>
       </aside>

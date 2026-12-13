@@ -7,6 +7,7 @@ import DashboardPage from "../pages/DashboardPage.jsx";
 import IncidentDetailPage from "../pages/IncidentDetailPage.jsx";
 import IncidentsPage from "../pages/IncidentsPage.jsx";
 import AlertSimulatorPage from "../pages/AlertSimulatorPage.jsx";
+import MonitoringIntegrationsPage from "../pages/MonitoringIntegrationsPage.jsx";
 import NotFoundPage from "../pages/NotFoundPage.jsx";
 
 export default function AppRoutes() {
@@ -20,6 +21,7 @@ export default function AppRoutes() {
           <Route path="incidents" element={<IncidentsPage />} />
           <Route path="incidents/:id" element={<IncidentDetailPage />} />
           <Route path="alerts/simulator" element={<AlertSimulatorPage />} />
+          <Route path="integrations" element={<MonitoringIntegrationsPage />} />
         </Route>
       </Route>
       <Route path="*" element={<NotFoundPage />} />

@@ -33,6 +33,7 @@ pages, ownership is unclear, resolution is hard to track, and response performan
 - `/incidents`: separate filterable, searchable, sortable and paginated incident management view.
 - `/incidents/:id`: incident details, lifecycle actions, assignment, comments and audit timeline.
 - `/alerts/simulator`: dedicated real-pipeline alert preset simulator.
+- `/integrations`: guided Uptime Kuma setup, webhook instructions, and status based on persisted monitor events.
 - Any unknown protected or public route: proper not-found page.
 
 The authenticated layout uses a responsive sidebar and page-aware navbar. The sidebar is fixed on desktop and
@@ -132,7 +133,9 @@ CrewOps/
 │       ├── context/              AuthContext (session restore, login, logout)
 │       ├── hooks/                useAuth, useIncidents, useIncidentDetail, useDashboardMetrics
 │       ├── components/           common, layout, auth, dashboard, incidents
-│       ├── layouts/ pages/ routes/
+│       ├── layouts/              Shared authenticated layout
+│       ├── pages/                login, dashboard, incidents, simulator, monitoring integrations
+│       ├── routes/               Authenticated application routes
 │       ├── utils/                formatDate, formatDuration, authStorage
 │       └── styles/               global, components, dashboard CSS
 ├── docs/                         Test results, DB checklist, Code0 log, security notes
@@ -172,6 +175,7 @@ Success: `{ "success": true, "message": "...", "data": {...} }`. Error: `{ "succ
 | POST | `/users/login` | none (rate limited) | Sign in, returns token | 200 | 401 invalid credentials |
 | GET | `/users/me` | JWT | Current user | 200 | 401 |
 | POST | `/webhooks/alerts` | x-api-key | Ingest alert | 201 new / 200 deduplicated | 401, 422 |
+| POST | `/webhooks/uptime-kuma` | x-api-key | Ingest Uptime Kuma state event; DOWN deduplicates, UP records recovery | 201 new / 200 acknowledged | 401, 422 |
 | GET | `/incidents` | JWT | List with `status`, `severity`, `service`, `environment`, `search`, `page`, `limit`, `sortBy=lastSeenAt`, `sortOrder` | 200 | 422 |
 | GET | `/incidents/:id` | JWT | Detail with timeline | 200 | 404, 422 |
 | PATCH | `/incidents/:id/status` | JWT | `{ "status": "INVESTIGATING" \| "RESOLVED" }` | 200 | 400 invalid transition, 409 concurrent |
@@ -251,8 +255,11 @@ Generate secrets with: `node -e "console.log(require('crypto').randomBytes(48).t
 | Variable | Purpose |
 |---|---|
 | `VITE_API_BASE_URL` | API base, e.g. `http://localhost:5000/api` |
+| `VITE_UPTIME_KUMA_WEBHOOK_URL` | Full, externally reachable CrewOps endpoint `/api/webhooks/uptime-kuma`; required to display a copyable endpoint in Monitoring Integrations. |
 
 The frontend holds no credentials. Never place `WEBHOOK_API_KEY`, `JWT_SECRET` or any password in a `VITE_*` variable, because Vite embeds them in the public bundle.
+
+For production, set `VITE_UPTIME_KUMA_WEBHOOK_URL` to the CrewOps API URL reachable from the Uptime Kuma host/container, then rebuild and deploy the frontend. The integration page does not supply a default local address. Configure the matching `WEBHOOK_API_KEY` only in the backend environment and Uptime Kuma's secret header field.
 
 The demo account signs in through the normal login form, using the email `demo@crewops.dev` and the password you set as `DEMO_USER_PASSWORD` in the backend config.
 
@@ -292,14 +299,15 @@ RUN_DB_TESTS=true MONGO_TEST_URI="mongodb://127.0.0.1:27017/crewops_test" npm te
 - Non-database suites: fingerprint determinism, validators, middleware (error mapping, auth gates, webhook key, validation), helpers, pure metric functions, and no-database integration tests through Express routing.
 - Database suites (`user`, `webhook`, `incident`, `metrics`) run only with `RUN_DB_TESTS=true` and a `MONGO_TEST_URI` whose database name contains `test`. Otherwise Jest reports them as **skipped**, never as passed.
 
-Frontend: `npm --prefix frontend run build` and `node frontend/scripts/render-smoke.mjs`.
+Frontend: `npm --prefix frontend test`, `npm --prefix frontend run build` and `node frontend/scripts/render-smoke.mjs`.
 
 **Current results** (details in `docs/TEST_RESULTS.md`):
 
 | Check | Status |
 |---|---|
-| Backend non-database tests | 81 passed |
-| Backend database tests | 35 skipped (pending MongoDB) |
+| Backend non-database tests | 95 passed |
+| Backend database tests | 53 skipped (pending MongoDB) |
+| Frontend integration interaction tests | 7 passed |
 | Frontend production build | Passed |
 | Frontend render smoke test | 7 of 7 passed |
 | Relative import resolution | 190 checked, 0 unresolved |
@@ -325,7 +333,7 @@ Not performed in this build. The sandbox had no VS Code or Code0 extension, so n
 - **Demo presets are fixed.** The simulator only triggers the four presets in `utils/demoPresets.js`.
 - **Tokens in localStorage** are readable by any script running on the page. An httpOnly-cookie design would be stronger.
 - **No refresh tokens or revocation.** A token stays valid until it expires.
-- **Frontend tests are not automated** beyond the render smoke test; there are no interaction tests.
+- **Live Uptime Kuma delivery is not verified by setup progress.** The integrations page reports a received event only when the authenticated dashboard API returns persisted Uptime Kuma incident evidence; the provider's test notification does not create an incident.
 - **The webhook accepts a single alert per request** and has no batching.
 - **Webhook sender identity** is a shared key, not per-integration keys.
 

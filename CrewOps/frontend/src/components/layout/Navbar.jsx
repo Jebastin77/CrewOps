@@ -10,7 +10,8 @@ export default function Navbar() {
     location.pathname === "/" ? "Operations dashboard" :
     location.pathname === "/incidents" ? "Incidents" :
     location.pathname.startsWith("/incidents/") ? "Incident details" :
-    location.pathname === "/alerts/simulator" ? "Alert simulator" : "CrewOps";
+    location.pathname === "/alerts/simulator" ? "Alert simulator" :
+    location.pathname === "/integrations" ? "Monitoring Integrations" : "CrewOps";
 
   const handleLogout = () => {
     logout();
