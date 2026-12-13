@@ -1,0 +1,16 @@
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+
+# Secrets and local environment (never commit)
+.env
+.env.*
+!.env.example
+backend/src/config/config.env
+*.log
+
+# OS and editor noise
+.DS_Store
+.vscode/
+.idea/

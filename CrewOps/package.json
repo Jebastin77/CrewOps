@@ -1,0 +1,14 @@
+{
+  "name": "crewops",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CrewOps - Incident Coordination and Alert Deduplication Platform",
+  "scripts": {
+    "backend:dev": "npm --prefix backend run dev",
+    "backend:start": "npm --prefix backend run start",
+    "backend:test": "npm --prefix backend test",
+    "backend:seed": "npm --prefix backend run seed",
+    "frontend:dev": "npm --prefix frontend run dev",
+    "frontend:build": "npm --prefix frontend run build"
+  }
+}

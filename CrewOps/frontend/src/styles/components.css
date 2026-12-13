@@ -1,0 +1,54 @@
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; border: 1px solid transparent; border-radius: 6px; padding: 0.5rem 0.9rem; font: inherit; font-weight: 600; cursor: pointer; transition: background 0.15s, border-color 0.15s; text-decoration: none; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.btn-primary { background: var(--color-primary); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--color-primary-hover); }
+.btn-secondary { background: var(--color-secondary-button); color: var(--color-primary); }
+.btn-secondary:hover:not(:disabled) { background: var(--color-secondary-button-hover); }
+.btn-danger { background: var(--color-danger); color: #fff; }
+.btn-danger:hover:not(:disabled) { background: #a92424; }
+.btn-ghost { background: transparent; color: var(--color-text); border-color: var(--color-border); }
+.btn-ghost:hover:not(:disabled) { background: var(--color-surface-muted); }
+.btn-small { padding: 0.25rem 0.6rem; font-size: 0.85rem; }
+.icon-btn { background: none; border: none; font-size: 1.5rem; line-height: 1; cursor: pointer; color: var(--color-muted); }
+
+/* Forms */
+label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.9rem; font-weight: 500; }
+input, select, textarea { font: inherit; padding: 0.5rem 0.65rem; border: 1px solid var(--color-border); border-radius: 6px; background: var(--color-input); color: var(--color-text); min-width: 0; }
+textarea { resize: vertical; }
+
+/* Feedback */
+.alert { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.75rem 1rem; border-radius: var(--radius); margin: 0.5rem 0; font-size: 0.9rem; }
+.alert-error { background: #fdecec; color: #8a1c1c; border: 1px solid #f5c2c2; }
+.loading { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--color-muted); padding: 1rem 0; }
+.spinner { width: 18px; height: 18px; border: 2px solid var(--color-border); border-top-color: var(--color-primary); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.empty-state { text-align: center; padding: 2rem 1rem; color: var(--color-muted); }
+.empty-state h3 { color: var(--color-text); }
+
+/* Badges */
+.badge { display: inline-block; padding: 0.15rem 0.55rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
+.severity-sev1 { background: #fde2e2; color: #9b1c1c; border: 1px solid #f8b4b4; }
+.severity-sev2 { background: #fff1d6; color: #8a5300; border: 1px solid #f7d58a; }
+.severity-sev3 { background: #e3f0ff; color: #1e4f99; border: 1px solid #b6d4fb; }
+.status-open { background: #fde9d9; color: #9a4a00; }
+.status-investigating { background: #e4ecff; color: #2446a6; }
+.status-resolved { background: #dff5ea; color: #17633d; }
+.badge-row { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.3rem; }
+
+/* Auth */
+.auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1.5rem; background: linear-gradient(160deg, var(--color-auth-gradient-start), var(--color-auth-gradient-end)); }
+.auth-card { width: 100%; max-width: 420px; background: var(--color-surface); padding: 2rem; border-radius: 12px; box-shadow: var(--shadow); }
+.auth-form { display: flex; flex-direction: column; gap: 0.9rem; margin-top: 1rem; }
+.auth-form input { height: 42px; border: 1px solid var(--color-border); border-radius: 6px; }
+.auth-form input:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.auth-switch { text-align: center; margin: 0.25rem 0 0; }
+
+/* Password visibility */
+.password-input { position: relative; display: flex; align-items: center; }
+.password-input input { width: 100%; padding-right: 3.5rem; }
+.password-toggle { position: absolute; right: 0.625rem; top: 50%; transform: translateY(-50%); border: 0; border-radius: 4px; background: transparent; color: var(--color-muted); padding: 0.25rem 0.5rem; font-size: 0.75rem; font-weight: 500; line-height: 1.25; cursor: pointer; }
+.password-toggle:hover { color: var(--color-text); }
+.password-toggle:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 1px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
