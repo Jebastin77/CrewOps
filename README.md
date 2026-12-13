@@ -116,13 +116,17 @@ For manual verification, use the authenticated preset simulator or follow the lo
 
 ## Screenshots and Demonstration
 
-**Screenshots pending:** No application screenshots are committed; the repository image asset is the frontend favicon. Add genuine captures under `docs/screenshots/` when available.
+### Operations dashboard
+
+![CrewOps operations dashboard showing incident metrics, status and severity breakdowns, and recent operational activity.](docs/screenshots/crewops-dashboard.png)
+
+*The displayed values reflect the state captured in this screenshot; they are not live public-demo or production monitoring results.*
 
 **Public demo pending:** No public CrewOps demo link is documented. The localhost URLs above are local development addresses, not public deployments.
 
 ## AI Development Experience — Code0
 
-Code0 was not used during this project. GitHub Copilot Agent was used for AI-assisted development; its suggested changes were reviewed and tested before acceptance.
+Code0 was not used for this project because its additional token and time costs were not practical for the work. GitHub Copilot Agent was used for AI-assisted development; its suggestions were reviewed, and relevant tests were run before changes were accepted. No Code0-assisted work is claimed.
 
 ## Documentation
 
